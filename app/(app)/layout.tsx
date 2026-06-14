@@ -22,6 +22,12 @@ export default function AppLayout({
             >
               Dashboard
             </Link>
+            <Link
+              href="/practice"
+              className="transition-colors hover:text-foreground"
+            >
+              Practice
+            </Link>
           </nav>
         </div>
       </header>

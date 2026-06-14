@@ -1,0 +1,466 @@
+/* components/dm/dm-exam.module.css
+   UCAT-style Decision Making exam chrome. Self-contained, light, full-screen —
+   deliberately independent of the app theme tokens so it mimics the real test. */
+
+.shell {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #1a1a1a;
+  font-family: Arial, "Helvetica Neue", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- title bar ---------- */
+.title {
+  flex: 0 0 auto;
+  height: 50px;
+  background: #3f6cab;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+}
+.titleText {
+  font-size: 21px;
+  font-weight: 700;
+}
+.page {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+
+/* ---------- tools bar ---------- */
+.tools {
+  flex: 0 0 auto;
+  height: 34px;
+  background: #5e83bb;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+.tool:hover {
+  text-decoration: underline;
+}
+.tool.active {
+  font-weight: 700;
+}
+.spacer {
+  flex: 1;
+}
+
+/* ---------- body ---------- */
+.main {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 22px 26px 40px;
+}
+.passage {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0 0 18px;
+  max-width: 1850px;
+  white-space: pre-wrap;
+}
+.instruction {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0 0 30px;
+}
+
+/* yes/no rows + draggable palette */
+.qarea {
+  position: relative;
+  max-width: 1100px;
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+}
+.concl {
+  width: 720px;
+  min-height: 64px;
+  border: 1px solid #000;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 18px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.drop {
+  width: 120px;
+  min-height: 64px;
+  background: #b3aaa9;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.drop.over {
+  background: #c7bdbc;
+  border: 1px dashed #555;
+}
+.drop.filled {
+  background: #fff;
+  border: 1px solid #000;
+}
+
+.palette {
+  position: absolute;
+  left: 912px;
+  top: 78px;
+  background: #e9e9e9;
+  padding: 14px;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tile {
+  width: 150px;
+  height: 64px;
+  background: #fff;
+  border: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: grab;
+  user-select: none;
+}
+.tile:active {
+  cursor: grabbing;
+}
+.tile.armed {
+  outline: 3px solid #3f6cab;
+  outline-offset: -3px;
+}
+.tile.dragging {
+  opacity: 0.4;
+}
+
+/* mcq */
+.mcqList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 900px;
+}
+.mcqOpt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #c8ccd2;
+  border-radius: 6px;
+  background: #fff;
+  padding: 14px 18px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.mcqOpt:hover {
+  border-color: #9aa0a8;
+  background: #f3f5f8;
+}
+.mcqOpt.selected {
+  border-color: #3f6cab;
+  background: #eaf1f9;
+}
+.mcqRadio {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #8a9097;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mcqOpt.selected .mcqRadio {
+  border-color: #3f6cab;
+}
+.mcqDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3f6cab;
+}
+.mcqLetter {
+  font-weight: 700;
+  min-width: 18px;
+}
+
+/* ---------- bottom bar ---------- */
+.foot {
+  flex: 0 0 auto;
+  height: 48px;
+  background: #3f6cab;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 17px;
+}
+.footItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+.footItem:hover {
+  text-decoration: underline;
+}
+.footItem:disabled {
+  opacity: 0.45;
+  cursor: default;
+  text-decoration: none;
+}
+.footRight {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+/* ---------- navigator overlay ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(10, 22, 34, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navPanel {
+  background: #fff;
+  color: #1a1a1a;
+  width: min(680px, 92vw);
+  max-height: 80vh;
+  overflow: auto;
+  border-radius: 8px;
+  padding: 24px 26px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.navPanel h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+.navSub {
+  margin: 0 0 18px;
+  color: #71787f;
+  font-size: 13.5px;
+}
+.navGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.navCell {
+  width: 52px;
+  height: 52px;
+  border: 1px solid #c9ced4;
+  border-radius: 6px;
+  background: #fff;
+  font: 700 15px Arial, sans-serif;
+  color: #2b2f36;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.navCell:hover {
+  border-color: #3f6cab;
+}
+.navCell.current {
+  outline: 2px solid #3f6cab;
+  outline-offset: 1px;
+}
+.navCell.answered {
+  background: #eaf1f9;
+  border-color: #3f6cab;
+  color: #2c5a93;
+}
+.navCell .navFlag {
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  font-size: 13px;
+  color: #c0392b;
+}
+.navActions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn {
+  background: #3f6cab;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font: 600 14px Arial, sans-serif;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #345a90;
+}
+.btnGhost {
+  background: #fff;
+  color: #3f6cab;
+  border: 1px solid #c9ced4;
+}
+.btnGhost:hover {
+  background: #f3f5f8;
+}
+
+/* ---------- centered states (loading / error / results) ---------- */
+.center {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px;
+  text-align: center;
+}
+
+/* ---------- results ---------- */
+.results {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 40px 26px 60px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+.results h1 {
+  font-size: 26px;
+  margin: 0 0 6px;
+  font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+}
+.resultsSub {
+  color: #5a6068;
+  margin: 0 0 26px;
+}
+.statRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.stat {
+  flex: 1 1 160px;
+  border: 1px solid #e2e5e9;
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: #fafbfc;
+}
+.statNum {
+  font-size: 30px;
+  font-weight: 700;
+  color: #243140;
+}
+.statLabel {
+  font-size: 13px;
+  color: #71787f;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.reviewItem {
+  border: 1px solid #e2e5e9;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.reviewHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.pillOk {
+  background: #e6f4ea;
+  color: #1f7a3d;
+}
+.pillPartial {
+  background: #fdf3e3;
+  color: #9a6a16;
+}
+.pillBad {
+  background: #fbe9e9;
+  color: #b3322f;
+}
+.reviewExplain {
+  font-size: 14px;
+  color: #3a414a;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+
+@media (max-width: 1080px) {
+  .concl {
+    width: auto;
+    flex: 1;
+  }
+  .palette {
+    position: static;
+    flex-direction: row;
+    margin-top: 22px;
+    width: max-content;
+  }
+}
